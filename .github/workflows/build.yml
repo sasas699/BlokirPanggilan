@@ -24,4 +24,4 @@ jobs:
       - name: Pasang APK di halaman Releases
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v1.1-${{ github.run_number }}" src/BlokirPanggilan/app/build/outputs/apk/debug/app-debug.apk --title "Blokir Panggilan" --notes "Tekan app-debug.apk untuk mengunduh." --target "${{ github.sha }}" --latest
+        run: gh release create "v1.2-${{ github.run_number }}" src/BlokirPanggilan/app/build/outputs/apk/debug/app-debug.apk --title "Blokir Panggilan" --notes "Tekan app-debug.apk untuk mengunduh." --target "${{ github.sha }}" --latest
