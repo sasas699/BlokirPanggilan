@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,3 +21,7 @@ jobs:
         with:
           name: BlokirPanggilan-apk
           path: src/BlokirPanggilan/app/build/outputs/apk/debug/app-debug.apk
+      - name: Pasang APK di halaman Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0-${{ github.run_number }}" src/BlokirPanggilan/app/build/outputs/apk/debug/app-debug.apk --title "Blokir Panggilan" --notes "Tekan app-debug.apk untuk mengunduh." --target "${{ github.sha }}" --latest
